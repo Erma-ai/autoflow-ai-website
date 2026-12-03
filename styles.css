@@ -98,7 +98,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;color:var(--ink);letter-spacing:-.015em;line-height:.98}
 h1 em,h2 em,h3 em{font-family:var(--serif);font-style:italic;font-weight:300;text-transform:none;color:var(--accent);letter-spacing:-.02em}
-#stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+#stage{position:fixed;top:0;left:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
 main,footer{position:relative;z-index:1}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
 section{position:relative;padding:140px 0}
@@ -637,3 +637,5 @@ body.theme-brand main > section:not(.hero), body.theme-brand .alt{background:#01
   .swim td::before{content:attr(data-step);display:block;font-family:var(--display);font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .swim td span{display:block}
 }
+
+.orb{aspect-ratio:1/1;min-width:0}

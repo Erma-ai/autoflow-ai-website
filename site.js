@@ -185,7 +185,9 @@
     else {
       // keep the ball near the right edge on any screen width, clear of the headline
       const halfW = Math.tan(20 * Math.PI / 180) * 30 * (W / H);
-      const hx = desk ? Math.max(13.2, halfW - 6.6) : 0, hy = desk ? -.5 : 6.2, hs = desk ? .82 : .46;   // phones: centred above the headline
+      const halfH = Math.tan(20 * Math.PI / 180) * 30;
+      // phones/tablets: a ball about 230px wide, centred 190px from the top, above the headline
+      const hx = desk ? Math.max(13.2, halfW - 6.6) : 0, hy = desk ? -.5 : halfH * (1 - 380 / H), hs = desk ? .82 : Math.min(.6, 230 * halfH / (H * 6.2));
       group.position.set(hx * (1 - h), hy * (1 - h), 0);
       group.scale.setScalar(hs + (1 - hs) * h);
       group.rotation.y = -1.1 * (1 - ease(k)) + .35 + spin;
@@ -210,7 +212,13 @@
   }
   let running = false;
   function kick() { if (running) return; running = true; (function f() { if (draw()) requestAnimationFrame(f); else running = false; })(); }
-  function resize() { W = innerWidth; H = innerHeight; desk = W > 960; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); draw(); }
+  function resize() {
+    // measure the canvas as it is actually shown, so shapes are never stretched (phones resize the screen as the address bar moves)
+    W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; desk = innerWidth > 960;
+    renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); draw();
+  }
+  if (window.visualViewport) visualViewport.addEventListener('resize', resize);
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
   addEventListener('resize', resize);
   addEventListener('scroll', kick, { passive: true });
   resize();
