@@ -497,3 +497,75 @@ main > section.hero{background:transparent}
 /* Branding & UI/UX: darkest background */
 .brand-sec{--bg:#010E20}
 body.theme-brand main > section:not(.hero), body.theme-brand .alt{background:#010E20}
+
+/* ── strategy v1: two practices, lifecycle, comparison, calculator, deliverables, case ── */
+.practices{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:10px}
+.practice{display:block;padding:44px 40px 48px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);position:relative;overflow:hidden}
+.practice::before{content:"";position:absolute;inset:0;background:var(--fill);transform:translateY(101%);transition:transform .6s var(--ease)}
+.practice > *{position:relative;transition:color .45s}
+.practice:hover::before{transform:none}
+.practice small{display:block;font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+.practice h3{font-size:clamp(28px,3.2vw,46px);line-height:1;margin-bottom:18px}
+.practice p{color:var(--muted);font-size:16px;max-width:460px}
+.practice:hover small,.practice:hover h3,.practice:hover h3 em{color:var(--fill-ink)}
+.practice:hover p{color:var(--fill-sub)}
+.flow.f5{grid-template-columns:repeat(5,1fr)}
+.life{list-style:none;margin-top:30px;border-top:1px solid var(--line)}
+.life li{display:grid;grid-template-columns:80px 1fr 300px;gap:28px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.life .k{font-family:var(--serif);font-style:italic;font-weight:300;font-size:36px;line-height:1;color:var(--num,var(--accent))}
+.life b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(18px,1.8vw,26px);text-transform:uppercase;color:var(--ink);line-height:1.1}
+.life p{margin-top:8px;color:var(--muted);font-size:15.5px}
+.life em{font-style:normal;font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink);padding:14px 18px;border:1px solid var(--line);background:var(--card)}
+.life em small{display:block;font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.cmp-wrap{overflow-x:auto;margin-top:20px}
+.cmp{width:100%;border-collapse:collapse;min-width:520px}
+.cmp th{text-align:left;font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding:0 20px 16px 0;border-bottom:1px solid var(--line)}
+.cmp td{padding:22px 20px 22px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:17px}
+.cmp td:first-child{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line);width:34%}
+.cmp td:last-child{color:var(--ink);font-family:var(--display);font-weight:700;font-size:clamp(17px,1.6vw,22px)}
+.calc{display:grid;grid-template-columns:1.1fr 1fr;gap:0;margin-top:50px;border:1px solid var(--line)}
+.calc-in{padding:32px;display:grid;gap:18px;border-right:1px solid var(--line)}
+.calc-in label{display:grid;grid-template-columns:1fr 120px;align-items:center;gap:16px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.calc-in input{width:100%;padding:12px 14px;font:inherit;font-size:17px;letter-spacing:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:0}
+.calc-in input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.calc-out{display:grid;align-content:center}
+.calc-out div{padding:26px 32px;border-bottom:1px solid var(--line)}
+.calc-out div:last-child{border-bottom:0;background:var(--fill)}
+.calc-out small{display:block;font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.calc-out b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(32px,3.6vw,52px);line-height:1.05;color:var(--ink);margin-top:6px}
+.calc-out div:last-child small{color:var(--fill-ink);opacity:.8}
+.calc-out div:last-child b{color:var(--fill-ink)}
+.calc-note{margin-top:20px;font-size:14px;color:var(--muted);max-width:760px}
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:20px}
+.dl{margin:0;padding:30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);color:var(--accent)}
+.dl svg{width:100%;height:auto;display:block;margin-bottom:22px}
+.dl svg text{font-family:var(--body,Lato),sans-serif;font-size:11px;fill:var(--text);stroke:none}
+.dl b{display:block;font-family:var(--display);font-weight:800;font-size:18px;text-transform:uppercase;color:var(--ink)}
+.dl span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.demo{margin-top:18px}
+.case{align-items:start}
+.case-h{font-size:14px;letter-spacing:.12em;color:var(--accent);margin:0 0 12px}
+.case-h ~ .case-h{margin-top:34px}
+.case-flow{list-style:none;display:grid;gap:14px}
+.case-flow li{position:relative;padding:20px 22px;border:1px solid var(--line);background:var(--card);font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:15px;color:var(--ink)}
+.case-flow li:not(.fork)::after{content:"↓";position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);color:var(--accent);font-size:14px;z-index:1}
+.case-flow li.fork{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0;border:0;background:none}
+.case-flow .fork span{padding:20px 22px;border:1px solid var(--line);background:var(--fill);color:var(--fill-ink);text-transform:none;font-family:var(--body,Lato),sans-serif;font-weight:400;font-size:15px}
+.case-flow .fork span.x{background:var(--card);color:var(--text);border-style:dashed}
+.case-flow .fork b{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:14px;margin-bottom:4px}
+@media (max-width:960px){
+  .practices,.calc{grid-template-columns:1fr}
+  .calc-in{border-right:0;border-bottom:1px solid var(--line)}
+  .flow.f5{grid-template-columns:1fr 1fr;row-gap:30px}
+  .life li{grid-template-columns:56px 1fr;gap:16px}
+  .life em{grid-column:2}
+  .dl-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .flow.f5,.dl-grid{grid-template-columns:1fr}
+  .practice{padding:34px 24px}
+  .calc-in{padding:22px}
+  .calc-in label{grid-template-columns:1fr 96px;font-size:12px}
+  .calc-out div{padding:22px}
+  .case-flow li.fork{grid-template-columns:1fr}
+}

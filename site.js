@@ -219,3 +219,17 @@
   else begin();
 })();
 
+
+/* operational cost calculator (illustrative) */
+(function () {
+  const box = document.getElementById('calc'); if (!box) return;
+  const v = k => Math.max(0, parseFloat(box.querySelector('[data-k="' + k + '"]').value) || 0);
+  const f = n => Math.round(n).toLocaleString('en-GB');
+  function run() {
+    const hours = v('p') * v('h') * v('d'), cost = hours * v('c'), share = Math.min(100, v('r')) / 100;
+    document.getElementById('cCost').textContent = '€' + f(cost);
+    document.getElementById('cHours').textContent = f(hours * share);
+    document.getElementById('cValue').textContent = '€' + f(cost * share);
+  }
+  box.addEventListener('input', run); run();
+})();
