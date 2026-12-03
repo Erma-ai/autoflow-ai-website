@@ -185,7 +185,7 @@
     else {
       // keep the ball near the right edge on any screen width, clear of the headline
       const halfW = Math.tan(20 * Math.PI / 180) * 30 * (W / H);
-      const hx = desk ? Math.max(13.2, halfW - 6.6) : 5.2, hy = desk ? -.5 : 7.6, hs = desk ? .82 : .5;
+      const hx = desk ? Math.max(13.2, halfW - 6.6) : 0, hy = desk ? -.5 : 6.2, hs = desk ? .82 : .46;   // phones: centred above the headline
       group.position.set(hx * (1 - h), hy * (1 - h), 0);
       group.scale.setScalar(hs + (1 - hs) * h);
       group.rotation.y = -1.1 * (1 - ease(k)) + .35 + spin;

@@ -556,16 +556,84 @@ body.theme-brand main > section:not(.hero), body.theme-brand .alt{background:#01
 @media (max-width:960px){
   .practices,.calc{grid-template-columns:1fr}
   .calc-in{border-right:0;border-bottom:1px solid var(--line)}
-  .flow.f5{grid-template-columns:1fr 1fr;row-gap:30px}
   .life li{grid-template-columns:56px 1fr;gap:16px}
   .life em{grid-column:2}
   .dl-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:620px){
-  .flow.f5,.dl-grid{grid-template-columns:1fr}
+  .dl-grid{grid-template-columns:1fr}
   .practice{padding:34px 24px}
   .calc-in{padding:22px}
   .calc-in label{grid-template-columns:1fr 96px;font-size:12px}
   .calc-out div{padding:22px}
   .case-flow li.fork{grid-template-columns:1fr}
+}
+
+
+/* ═════════ Mobile & tablet polish (final layer) ═════════ */
+/* orb stays a perfect circle in every browser, Safari included */
+.orb{clip-path:circle(50% at 50% 50%);-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+.talk.orb-btn:hover .orb{transform:translateZ(0) scale(1.1)}
+
+@media (max-width:1180px){
+  .hdr{gap:10px}
+  .hdr .logo{margin-right:auto}
+  .talk.orb-btn{display:inline-flex;height:48px;padding:0 18px 0 4px;gap:10px}
+  .talk.orb-btn .orb{width:38px;height:38px}
+  .menu-btn{display:grid;width:auto;min-width:48px;height:48px;padding:0 18px;border-radius:999px;background:rgba(1,14,32,.82);color:#eaf3fb;border:1px solid rgba(116,163,209,.28);box-shadow:0 8px 30px -12px rgba(76,128,175,.55);font-size:11px;letter-spacing:.12em}
+  body.menu-open .menu-btn{border-color:rgba(116,163,209,.6)}
+}
+@media (max-width:480px){
+  .talk.orb-btn{width:48px;padding:0;justify-content:center}
+  .talk.orb-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+
+@media (max-width:960px){
+  /* every flow reads top to bottom on small screens */
+  .flow,.flow.f5{grid-template-columns:1fr}
+  /* the ball sits above the headline instead of behind it */
+  body:not([data-shape=scatter]) .hero{padding-top:max(290px,40vh);align-items:flex-start}
+  .hero h1,.hero.sub h1{max-width:none}
+  .practices{margin-top:0}
+  .life em{justify-self:start}
+  .svc h3{font-size:clamp(24px,6.4vw,40px)}
+  .svc p{font-size:15.5px}
+}
+@media (max-width:620px){
+  section{padding:84px 0}
+  .h2{font-size:clamp(32px,9.6vw,48px);margin-bottom:24px}
+  .ctas{flex-direction:column;align-items:stretch}
+  .ctas .btn{justify-content:center}
+  .outcomes li{font-size:19px;padding:20px 0}
+  .practice h3{font-size:30px}
+  .card{padding:30px 24px 32px}
+  .card .n{margin-bottom:22px}
+  .life li{padding:22px 0}
+  .life .k{font-size:28px}
+  .cmp-wrap{overflow:visible}
+  .cmp{min-width:0}
+  .cmp thead{display:none}
+  .cmp tr{display:block;padding:18px 0;border-bottom:1px solid var(--line)}
+  .cmp td{display:block;padding:0;border:0;width:auto!important}
+  .cmp td:first-child{font-size:14px;margin-bottom:6px}
+  .chain{flex-direction:column;align-items:stretch}
+  .chain i{transform:rotate(90deg);align-self:center}
+  .chain span{text-align:center}
+  .calc-in label{grid-template-columns:1fr 92px}
+  .calc-out b{font-size:34px}
+  .note{padding:22px;font-size:16px}
+  .final-box .h2{font-size:clamp(32px,9.6vw,48px)}
+
+}
+@media (max-width:620px){
+  .swim-wrap{margin:0;padding:0;overflow:visible}
+  .swim,.swim tbody,.swim tr,.swim th,.swim td{display:block;width:100%;min-width:0;box-sizing:border-box}
+  .swim thead{display:none}
+  .swim caption{display:block;text-align:left;margin-bottom:14px;white-space:normal}
+  .swim tr{border:1px solid var(--line);background:var(--card);margin-bottom:14px;padding:16px}
+  .swim th[scope=row]{border:0;padding:0 0 10px;background:none}
+  .swim td{border:0;padding:8px 0;min-height:0}
+  .swim td.e{display:none}
+  .swim td::before{content:attr(data-step);display:block;font-family:var(--display);font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .swim td span{display:block}
 }

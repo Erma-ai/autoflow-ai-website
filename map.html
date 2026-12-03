@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Modus Map — business diagnostic | The Modus Studio</title>
+<title>The Modus Map, business diagnostic | The Modus Studio</title>
 <meta name="description" content="A standalone diagnostic and roadmap: how work runs today, where it gets stuck and what to improve first. You keep the output and decide whether to proceed.">
 <link rel="canonical" href="https://themodusstudio.com/map">
 <meta name="robots" content="index, follow">
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Modus Studio">
 <meta property="og:url" content="https://themodusstudio.com/map">
-<meta property="og:title" content="The Modus Map — business diagnostic | The Modus Studio">
+<meta property="og:title" content="The Modus Map, business diagnostic | The Modus Studio">
 <meta property="og:description" content="A standalone diagnostic and roadmap: how work runs today, where it gets stuck and what to improve first. You keep the output and decide whether to proceed.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -31,7 +31,7 @@
 <canvas id="stage" aria-hidden="true"></canvas>
 
 <header class="hdr">
-  <a href="index.html" class="logo" aria-label="The Modus Studio — home"><svg viewBox="0 0 411 66"><use href="#modus-logo"/></svg></a>
+  <a href="index.html" class="logo" aria-label="The Modus Studio home"><svg viewBox="0 0 411 66"><use href="#modus-logo"/></svg></a>
   <ul class="nav"><li><a href="index.html#services">Services</a></li><li><a href="our-approach.html">Our Method</a></li><li><a href="work.html">Our Work</a></li><li><a href="map.html" class="on" aria-current="page">Modus Map</a></li><li><a href="index.html#about">About</a></li></ul>
   <a href="contact.html" class="talk orb-btn"><span class="orb" aria-hidden="true"><i></i></span><span class="lbl">Let&rsquo;s talk</span></a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="o">Menu</span><span class="c">Close</span></button>
@@ -42,7 +42,7 @@
 <section class="hero sub">
   <div class="wrap">
     <div class="tag rv">The Modus Map</div>
-    <h1 class="split">Understand how your business runs today — and what to improve <em>tomorrow.</em></h1>
+    <h1 class="split">Understand how your business runs today and what to improve <em>tomorrow.</em></h1>
     <p class="lead rv">A standalone diagnostic and roadmap. It shows how work runs today, where it gets stuck and what to improve first. You keep the output and decide independently whether to proceed with implementation.</p>
     <div class="ctas rv"><a href="#sample" class="btn btn-fill">See a sample <span class="ar">→</span></a></div>
     <div class="scroll-cue rv"><i></i>How it works</div>
@@ -69,7 +69,7 @@
       <li><span class="k">04</span><b>Implementation</b><p>Client-approved scope and milestones. With us, another partner or on your own.</p></li>
       <li><span class="k">05</span><b>Long-term partnership</b><p>Monitoring, maintenance and continuous improvement.</p></li>
     </ol>
-    <p class="note rv">Scope, timing and price are agreed with you before the Map begins.</p>
+    <p class="note rv">Scope and timing are agreed with you before the Map begins.</p>
   </div>
 </section>
 
@@ -93,12 +93,12 @@
     <h2 class="h2 split">What part of a Map can <em>look like.</em></h2>
     <div class="swim-wrap rv">
       <table class="swim">
-        <caption>Sample Map — order to payment, demonstration, fictional company</caption>
+        <caption>Sample Map: order to payment, demonstration, fictional company</caption>
         <thead><tr><th scope="col">Role</th><th scope="col">Order received</th><th scope="col">Documents checked</th><th scope="col">Invoice issued</th><th scope="col">Payment followed up</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Sales</th><td><span>Order confirmed by email</span></td><td></td><td></td><td></td></tr>
-          <tr><th scope="row">Operations</th><td><span class="pain">Details re-typed into a spreadsheet</span></td><td><span class="pain">Waiting for signed delivery note</span></td><td></td><td></td></tr>
-          <tr><th scope="row">Finance</th><td></td><td><span class="opp">Opportunity: match documents automatically</span></td><td><span>Invoice created manually</span></td><td><span class="pain">Reminders depend on someone remembering</span></td></tr>
+          <tr><th scope="row">Sales</th><td data-step="Order received"><span>Order confirmed by email</span></td><td data-step="Documents checked" class="e"></td><td data-step="Invoice issued" class="e"></td><td data-step="Payment followed up" class="e"></td></tr>
+          <tr><th scope="row">Operations</th><td data-step="Order received"><span class="pain">Details re-typed into a spreadsheet</span></td><td data-step="Documents checked"><span class="pain">Waiting for signed delivery note</span></td><td data-step="Invoice issued" class="e"></td><td data-step="Payment followed up" class="e"></td></tr>
+          <tr><th scope="row">Finance</th><td data-step="Order received" class="e"></td><td data-step="Documents checked"><span class="opp">Opportunity: match documents automatically</span></td><td data-step="Invoice issued"><span>Invoice created manually</span></td><td data-step="Payment followed up"><span class="pain">Reminders depend on someone remembering</span></td></tr>
         </tbody>
       </table>
     </div>
