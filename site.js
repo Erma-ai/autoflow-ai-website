@@ -180,7 +180,7 @@
     const k = DUR ? Math.min(1, t / DUR) : 1;
     sc += (target() - sc) * (reduce ? 1 : .1);
     const h = smooth(Math.min(1, Math.max(0, sc)));
-    const spin = scrollY * .0012;        // turns only when the page scrolls
+    const spin = (reduce ? 0 : t * .22) + scrollY * .0012;   // turns on its own all the time, a little faster when scrolling
     if (shape === 'scatter') { group.position.set(0, -scrollY * .004, 0); group.scale.setScalar(1); group.rotation.set(0, 0, 0); }
     else {
       // keep the ball near the right edge on any screen width, clear of the headline
@@ -206,7 +206,7 @@
     const base = shape === 'scatter' ? .45 : (desk ? 1 : .6);
     mat.opacity = shape === 'scatter' ? base : base * Math.pow(1 - h, 2.5);   // pieces fade out completely as you scroll, so nothing floats over the content
     renderer.render(scene, camera);
-    return k < 1 || Math.abs(target() - sc) > .001;   // keep animating only while something is changing
+    return !reduce && (shape !== 'scatter' ? sc < .999 : k < 1) || k < 1 || Math.abs(target() - sc) > .001;   // keep turning while the ball is on screen
   }
   let running = false;
   function kick() { if (running) return; running = true; (function f() { if (draw()) requestAnimationFrame(f); else running = false; })(); }

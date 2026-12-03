@@ -493,3 +493,7 @@ main > section{background:var(--bg)}
 footer{background:#010E20}
 /* keep the hero see-through so the cube ball behind it stays visible (same #04243D as the page) */
 main > section.hero{background:transparent}
+
+/* Branding & UI/UX: darkest background */
+.brand-sec{--bg:#010E20}
+body.theme-brand main > section:not(.hero), body.theme-brand .alt{background:#010E20}
